@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>utuh066 - AI Image Generator Gratis</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>utuh066</h1>
+            <p class="subtitle">AI Image Generator Gratis • Buat gambar dari teks tanpa API Key</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <textarea id="promptInput" rows="3" placeholder="Ketik deskripsi gambar di sini... (Contoh: seekor kucing cyberpunk memakai kacamata neon di kota futuristik, gaya anime Studio Ghibli, pencahayaan sinematik, 8k)"></textarea>
+                
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="modelSelect">Model AI</label>
+                        <select id="modelSelect">
+                            <option value="flux">Flux (Terbaik & Realistis)</option>
+                            <option value="flux-realism">Flux Realism (Fotografi)</option>
+                            <option value="flux-anime">Flux Anime</option>
+                            <option value="flux-3d">Flux 3D Render</option>
+                            <option value="turbo">Turbo (Super Cepat)</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="ratioSelect">Rasio Aspek</label>
+                        <select id="ratioSelect">
+                            <option value="1024x1024">1:1 Persegi (1024x1024)</option>
+                            <option value="1280x720">16:9 Landscape (1280x720)</option>
+                            <option value="720x1280">9:16 Portrait / Story (720x1280)</option>
+                            <option value="1024x768">4:3 Klasik (1024x768)</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="seedInput">Seed (Acak jika kosong)</label>
+                        <input type="number" id="seedInput" placeholder="Acak">
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="enhanceCheck" checked>
+                    <label for="enhanceCheck">Otomatis pertajam detail prompt (Enhance)</label>
+                </div>
+
+                <button id="generateBtn" onclick="generateImage()">
+                    <span id="btnText">Buat Gambar Sekarang</span>
+                </button>
+            </div>
+
+            <div class="result-section" id="resultSection" style="display: none;">
+                <div class="loader" id="loader">
+                    <div class="spinner"></div>
+                    <p>Sedang melukis imajinasimu...</p>
+                </div>
+                
+                <div class="image-wrapper" id="imageWrapper" style="display: none;">
+                    <img id="resultImage" alt="Hasil Gambar utuh066 AI" crossorigin="anonymous">
+                    <div class="image-actions">
+                        <button class="btn-secondary" onclick="downloadImage()">⬇️ Unduh Gambar (JPG)</button>
+                        <button class="btn-secondary" onclick="randomSeedAndGenerate()">🎲 Variasi Baru</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p><strong>utuh066</strong> AI Image Generator • Ditenagai oleh Pollinations.ai</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
